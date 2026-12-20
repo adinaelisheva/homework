@@ -39,51 +39,53 @@
           }
           ?>
           <div class="subject">
-            <h3><?=$subject?></h3>
-            <div class="itemslist">
-            <?php
-              while($row2 = mysqli_fetch_array($res2)){
-                $name = $row2['name'];
-                $due = $row2['due'];
-                if ($row2['daily']) {
-                  $duedate = time();
-                } else {
-                  $duedate = strtotime($due);
-                }
-                $duesoon = $duedate - time() < 2*60*60*24; // within 2 days
-                $duenow = $duedate - time() <= 0; // due today or overdue
-                $due = date("D n/j", $duedate);
-                $id = $row2['id'];
-              ?>
-                <div class="item <?=$duenow ? 'now' : ($duesoon? 'soon' : '') ?>">
-                  <div class="name"><?=$name?></div>
-                  <div class="duedate" duedate="<?=$due?>" nowdate="<?=$nowdate?>"><?=$due?></div>
-                  <button class="done" id="<?=$id?>">Done</button>
-                  <div class="checkmark hidden" id="<?=$id?>">✓</div>
-                </div>
+            <details open>
+              <summary><?=$subject?></summary>
+              <div class="itemslist">
                 <?php
-              }
-              $query2 = "SELECT * FROM `items` WHERE (subject = '$subject') AND (done >= '$datestr') ORDER BY due asc;";
-              $res2 = mysqli_query($con, $query2) or die(mysqli_error($con));
-              if(!$res2) {
-                exit();
-              }
-              while($row2 = mysqli_fetch_array($res2)){
-                $name = $row2['name'];
-                $donedate = strtotime($row2['done']);
-                $done = date("D n/j", $donedate);
-                $id = $row2['id'];
-              ?>
-                <div class="item done">
-                  <div class="name"><?=$name?></div>
-                  <div class="duedate" nowdate="<?=$nowdate?>"><?=$done?></div>
-                  <button class="done hidden" id="<?=$id?>">Done</button>
-                  <div class="checkmark" id="<?=$id?>">✓</div>
-                </div>
-                <?php
-              }
-            ?>
-            </div>
+                  while($row2 = mysqli_fetch_array($res2)){
+                    $name = $row2['name'];
+                    $due = $row2['due'];
+                    if ($row2['daily']) {
+                      $duedate = time();
+                    } else {
+                      $duedate = strtotime($due);
+                    }
+                    $duesoon = $duedate - time() < 2*60*60*24; // within 2 days
+                    $duenow = $duedate - time() <= 0; // due today or overdue
+                    $due = date("D n/j", $duedate);
+                    $id = $row2['id'];
+                  ?>
+                    <div class="item <?=$duenow ? 'now' : ($duesoon? 'soon' : '') ?>">
+                      <div class="name"><?=$name?></div>
+                      <div class="duedate" duedate="<?=$due?>" nowdate="<?=$nowdate?>"><?=$due?></div>
+                      <button class="done" id="<?=$id?>">Done</button>
+                      <div class="checkmark hidden" id="<?=$id?>">✓</div>
+                    </div>
+                    <?php
+                  }
+                  $query2 = "SELECT * FROM `items` WHERE (subject = '$subject') AND (done >= '$datestr') ORDER BY due asc;";
+                  $res2 = mysqli_query($con, $query2) or die(mysqli_error($con));
+                  if(!$res2) {
+                    exit();
+                  }
+                  while($row2 = mysqli_fetch_array($res2)){
+                    $name = $row2['name'];
+                    $donedate = strtotime($row2['done']);
+                    $done = date("D n/j", $donedate);
+                    $id = $row2['id'];
+                  ?>
+                    <div class="item done">
+                      <div class="name"><?=$name?></div>
+                      <div class="duedate" nowdate="<?=$nowdate?>"><?=$done?></div>
+                      <button class="done hidden" id="<?=$id?>">Done</button>
+                      <div class="checkmark" id="<?=$id?>">✓</div>
+                    </div>
+                    <?php
+                  }
+                ?>
+              </div>
+            </details>
           </div>
         <?php
         }

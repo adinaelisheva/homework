@@ -7,8 +7,14 @@ body {
   margin: 0 auto;
 }
 
-h2, h3 {
+h2, h3, summary {
   font-family: 'Lora', sans-serif;
+  font-weight: bold;
+}
+
+summary {
+  margin: 10px 12px;
+  font-size: 18px;
 }
 
 .itemslist {
