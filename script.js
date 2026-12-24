@@ -6,6 +6,7 @@ function markDone(button) {
   const dateDiv = button.parentElement.querySelector('.duedate');
   dateDiv.innerText = dateDiv.getAttribute('nowdate');
   button.parentElement.setAttribute('style', 'order: 100;');
+  updateTopbar();
 }
 
 function undoDone(checkmark) {
@@ -20,6 +21,7 @@ function undoDone(checkmark) {
     dateDiv.innerText = `${dateDiv.getAttribute('nowdate')}?`;
   }
   checkmark.parentElement.setAttribute('style', '');
+  updateTopbar();
 }
 
 function addItem() {
@@ -51,6 +53,21 @@ function addDatalistOption(text) {
   document.querySelector('#subjectnames').appendChild(option);
 }
 
+function updateTopbar() {
+  const nowCount = document.querySelectorAll('.now').length;
+  if (nowCount) {
+    postToTopbar('hwNow', '📝', '#e71683', 'homework', `${nowCount}`);
+  } else {
+    postToTopbar('hwNow');
+  }
+  const soonCount = document.querySelectorAll('.soon').length;
+  if (soonCount) {
+    postToTopbar('hwSoon', '📝', '#05bbb5', 'homework', `${soonCount}`);
+  } else {
+    postToTopbar('hwSoon');
+  }
+}
+
 function setup() {
   for (const subject of document.querySelectorAll('div.subject h3')) {
     addDatalistOption(subject.innerText);
@@ -68,6 +85,7 @@ function setup() {
   document.querySelector('button.additem').addEventListener('click', () => {
     addItem();
   });
+  updateTopbar();
 }
 
 window.onload = setup;

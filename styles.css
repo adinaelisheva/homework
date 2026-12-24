@@ -37,11 +37,11 @@ summary {
 }
 
 .item.soon {
-  color: #d1a236;
+  color: #05bbb5;
 }
 
 .item.now {
-  color: #d33e60;
+  color: #e71683;
 }
 
 .item:not(.done):hover {
