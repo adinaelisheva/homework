@@ -19,6 +19,7 @@
     <div class="content">
       <?php
         include("common.php"); 
+        date_default_timezone_set('America/New_York');
 
         $res = mysqli_query($con, "SELECT DISTINCT subject from items ORDER BY subject asc;") or die(mysqli_error($con));
         if(!$res) {
@@ -120,7 +121,12 @@
         ?>
         </datalist>
         <div class="formrow">
-          <div class="label">Due:</div> <input type="date" id="duedate">
+          <div class="label">Due:</div> 
+          <?php 
+            $datetime = new DateTime('tomorrow');
+            $datestr = $datetime->format('Y-m-d');
+          ?>
+          <input type="date" id="duedate" value="<?=$datestr?>">
         </div>
         <div class="formrow">
           <div class="label">Daily:</div> <input type="checkbox" id="daily">
