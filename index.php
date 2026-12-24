@@ -1,12 +1,14 @@
 <html>
   <head>
+    <script type="text/javascript" src="../shared/appswidget/appswidget.js"></script>
+    <link href="../shared/appswidget/appswidget.css" rel="stylesheet">
+    <script type="text/javascript" src="../shared/topbar/topbar.js"></script>
+    <link href="../shared/topbar/topbar.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width">
     <link href="styles.css" type="text/css" rel="stylesheet" />
     <script src="script.js" type="text/javascript"></script>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <script type="text/javascript" src="../shared/appswidget/appswidget.js"></script>
-    <link href="../shared/appswidget/appswidget.css" rel="stylesheet">
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
     <link rel="manifest" href="../manifest.json" />
     <title>Homework tracking</title>
@@ -36,6 +38,9 @@
           $res2 = mysqli_query($con, $query) or die(mysqli_error($con));
           if(!$res2) {
             exit();
+          }
+          if ($res2->num_rows === 0) {
+            continue;
           }
           ?>
           <div class="subject">
