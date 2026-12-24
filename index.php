@@ -104,7 +104,21 @@
         <div class="formrow">
           <div class="label">Subject:</div> <input list="subjectnames" type="text" id="subject">
         </div>
-        <datalist id="subjectnames"></datalist>
+        <datalist id="subjectnames">
+        <?php
+          // Get all subjects again
+          $res = mysqli_query($con, "SELECT DISTINCT subject from items ORDER BY subject asc;") or die(mysqli_error($con));
+          if(!$res) {
+            exit();
+          }
+          while($row = mysqli_fetch_array($res)){
+            $subject = $row['subject'];
+            ?>
+              <option value="<?=$subject?>"></option>
+            <?php
+          }
+        ?>
+        </datalist>
         <div class="formrow">
           <div class="label">Due:</div> <input type="date" id="duedate">
         </div>

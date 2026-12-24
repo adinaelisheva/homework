@@ -47,12 +47,6 @@ function addItem() {
   }, 1000);
 }
 
-function addDatalistOption(text) {
-  const option = document.createElement('option');
-  option.setAttribute('value', text);
-  document.querySelector('#subjectnames').appendChild(option);
-}
-
 function updateTopbar() {
   const nowCount = document.querySelectorAll('.now:not(.done)').length;
   if (nowCount) {
@@ -69,9 +63,6 @@ function updateTopbar() {
 }
 
 function setup() {
-  for (const subject of document.querySelectorAll('div.subject h3')) {
-    addDatalistOption(subject.innerText);
-  }
   for (const button of document.querySelectorAll('button.done')) {
     button.addEventListener('click', () => {
       markDone(button);
