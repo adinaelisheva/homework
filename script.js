@@ -50,13 +50,13 @@ function addItem() {
 function updateTopbar() {
   const nowCount = document.querySelectorAll('.now:not(.done)').length;
   if (nowCount) {
-    postToTopbar('hwNow', '📝', '#e71683', 'homework', `${nowCount}`);
+    postToTopbar('hwNow', '✏️', '#e71683', 'homework', `${nowCount}`);
   } else {
     postToTopbar('hwNow');
   }
   const soonCount = document.querySelectorAll('.soon:not(.done)').length;
   if (soonCount) {
-    postToTopbar('hwSoon', '📝', '#05bbb5', 'homework', `${soonCount}`);
+    postToTopbar('hwSoon', '✏️', '#05bbb5', 'homework', `${soonCount}`);
   } else {
     postToTopbar('hwSoon');
   }
